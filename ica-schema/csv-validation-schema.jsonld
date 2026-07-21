@@ -1,0 +1,306 @@
+{
+  "@context": {
+    "csv": "http://example.org/csv#",
+    "schema": "http://schema.org/",
+    "id": "@id",
+    "type": "@type",
+    "name": "schema:name",
+    "description": "schema:description",
+    "attributes": "csv:attributes",
+    "identityKey": "csv:identityKey",
+    "humanRef": "csv:humanRef",
+    "invariant": "csv:invariant",
+    "relatesTo": {
+      "@id": "csv:relatesTo",
+      "@type": "@id"
+    },
+    "from": {
+      "@id": "csv:from",
+      "@type": "@id"
+    },
+    "to": {
+      "@id": "csv:to",
+      "@type": "@id"
+    },
+    "precondition": "csv:precondition",
+    "postcondition": "csv:postcondition",
+    "Entity": "csv:Entity",
+    "Operation": "csv:Operation"
+  },
+  "@graph": [
+    {
+      "id": "csv:RegulatoryRequirement",
+      "type": "Entity",
+      "name": "RegulatoryRequirement",
+      "description": "Represents a regulatory requirement from FDA 21 CFR Part 11, EU Annex 11, ALCOA+, or GAMP5",
+      "identityKey": "requirementId: UUID",
+      "humanRef": "requirementTitle",
+      "attributes": {
+        "requirementId": "string",
+        "requirementTitle": "string",
+        "regulationSource": "FDA|EUANNEX11|ALCOA|GAMP5|ICH",
+        "sectionReference": "string",
+        "requirementText": "string",
+        "validationImplication": "string",
+        "applicableMarkets": "string",
+        "severity": "Critical|Major|Minor"
+      },
+      "invariant": [
+        "requirementId must be unique",
+        "regulationSource must be valid",
+        "severity must be valid"
+      ],
+      "relatesTo": [
+        "csv:URSRequirement",
+        "csv:ComplianceGap",
+        "csv:TestScript"
+      ]
+    },
+    {
+      "id": "csv:ValidatorProfile",
+      "type": "Entity",
+      "name": "ValidatorProfile",
+      "description": "Represents the validation context including applicable markets, regulations, and system category",
+      "identityKey": "profileId: UUID",
+      "humanRef": "companyName",
+      "attributes": {
+        "profileId": "string",
+        "companyName": "string",
+        "companyLocation": "string",
+        "manufacturingSite": "string",
+        "targetMarkets": "string",
+        "productType": "PHARMACEUTICAL|BIOLOGIC|DEVICE|API|CLINICAL",
+        "gamp5Category": "1|2|3|4|5",
+        "applicableRegulations": "string",
+        "sopUploaded": "boolean"
+      },
+      "invariant": [
+        "profileId must be unique",
+        "gamp5Category must be 1 to 5",
+        "targetMarkets cannot be empty"
+      ],
+      "relatesTo": [
+        "csv:URSRequirement",
+        "csv:ValidationActivity"
+      ]
+    },
+    {
+      "id": "csv:URSRequirement",
+      "type": "Entity",
+      "name": "URSRequirement",
+      "description": "Represents an individual requirement from a User Requirements Specification document",
+      "identityKey": "ursReqId: UUID",
+      "humanRef": "requirementNumber",
+      "attributes": {
+        "ursReqId": "string",
+        "requirementNumber": "string",
+        "requirementText": "string",
+        "requirementType": "FUNCTIONAL|NON_FUNCTIONAL|REGULATORY|SECURITY|PERFORMANCE",
+        "gxpClassification": "CRITICAL|MAJOR|MINOR|NOT_GXP",
+        "testability": "TESTABLE|UNTESTABLE|AMBIGUOUS",
+        "complianceStatus": "COMPLIANT|GAP|PARTIAL|REVIEW",
+        "alcoaprinciple": "string",
+        "regulatoryReference": "string"
+      },
+      "invariant": [
+        "requirementNumber must be unique",
+        "gxpClassification must be valid",
+        "testability must be valid"
+      ],
+      "relatesTo": [
+        "csv:ComplianceGap",
+        "csv:TestScript",
+        "csv:RegulatoryRequirement",
+        "csv:RiskItem"
+      ]
+    },
+    {
+      "id": "csv:ComplianceGap",
+      "type": "Entity",
+      "name": "ComplianceGap",
+      "description": "Represents a compliance gap identified during URS review",
+      "identityKey": "gapId: UUID",
+      "humanRef": "gapReference",
+      "attributes": {
+        "gapId": "string",
+        "gapReference": "string",
+        "gapDescription": "string",
+        "regulatoryBasis": "string",
+        "severity": "Critical|Major|Minor",
+        "recommendation": "string",
+        "alcoaprinciple": "string",
+        "gamp5Reference": "string",
+        "status": "OPEN|RESOLVED|ACCEPTED"
+      },
+      "invariant": [
+        "gapId must be unique",
+        "severity must be valid",
+        "status must be valid"
+      ],
+      "relatesTo": [
+        "csv:URSRequirement",
+        "csv:RegulatoryRequirement",
+        "csv:TestScript"
+      ]
+    },
+    {
+      "id": "csv:TestScript",
+      "type": "Entity",
+      "name": "TestScript",
+      "description": "Represents a generated test script for IQ, OQ, or UAT",
+      "identityKey": "scriptId: UUID",
+      "humanRef": "scriptNumber",
+      "attributes": {
+        "scriptId": "string",
+        "scriptNumber": "string",
+        "scriptType": "IQ|OQ|UAT",
+        "testTitle": "string",
+        "testObjective": "string",
+        "regulatoryBasis": "string",
+        "alcoaprinciple": "string",
+        "riskLevel": "Critical|High|Medium|Low",
+        "gamp5Category": "1|2|3|4|5",
+        "status": "DRAFT|REVIEW|APPROVED|EXECUTED"
+      },
+      "invariant": [
+        "scriptNumber must be unique",
+        "scriptType must be IQ OQ or UAT",
+        "riskLevel must be valid"
+      ],
+      "relatesTo": [
+        "csv:URSRequirement",
+        "csv:ComplianceGap",
+        "csv:ValidationActivity"
+      ]
+    },
+    {
+      "id": "csv:RiskItem",
+      "type": "Entity",
+      "name": "RiskItem",
+      "description": "Represents a risk identified during validation risk assessment",
+      "identityKey": "riskId: UUID",
+      "humanRef": "riskReference",
+      "attributes": {
+        "riskId": "string",
+        "riskReference": "string",
+        "riskDescription": "string",
+        "probability": "1|2|3|4|5",
+        "impact": "1|2|3|4|5",
+        "riskScore": "number",
+        "riskLevel": "Critical|High|Medium|Low",
+        "regulatoryReference": "string",
+        "mitigation": "string",
+        "residualRisk": "string",
+        "status": "OPEN|MITIGATED|ACCEPTED"
+      },
+      "invariant": [
+        "riskId must be unique",
+        "probability must be 1 to 5",
+        "impact must be 1 to 5",
+        "riskLevel must be valid"
+      ],
+      "relatesTo": [
+        "csv:URSRequirement",
+        "csv:TestScript",
+        "csv:ValidationActivity"
+      ]
+    },
+    {
+      "id": "csv:ValidationActivity",
+      "type": "Entity",
+      "name": "ValidationActivity",
+      "description": "Represents a validation lifecycle activity or phase",
+      "identityKey": "activityId: UUID",
+      "humanRef": "activityName",
+      "attributes": {
+        "activityId": "string",
+        "activityName": "string",
+        "activityType": "URS_REVIEW|RISK_ASSESSMENT|IQ|OQ|UAT|REPORT",
+        "status": "PLANNED|IN_PROGRESS|COMPLETE",
+        "gamp5Phase": "string",
+        "regulatoryBasis": "string"
+      },
+      "invariant": [
+        "activityId must be unique",
+        "activityType must be valid",
+        "status must be valid"
+      ],
+      "relatesTo": [
+        "csv:TestScript",
+        "csv:ValidatorProfile",
+        "csv:RiskItem"
+      ]
+    },
+    {
+      "id": "csv:ReviewURSDocument",
+      "type": "Operation",
+      "name": "ReviewURSDocument",
+      "description": "AI agent reviews URS document against regulatory requirements and identifies compliance gaps",
+      "from": "csv:ValidatorProfile",
+      "to": "csv:URSRequirement",
+      "precondition": [
+        "ValidatorProfile must be complete",
+        "URS document must be uploaded",
+        "Applicable regulations determined"
+      ],
+      "postcondition": [
+        "URSRequirements extracted and classified",
+        "ComplianceGaps identified",
+        "Regulatory citations provided"
+      ]
+    },
+    {
+      "id": "csv:GenerateTestScript",
+      "type": "Operation",
+      "name": "GenerateTestScript",
+      "description": "AI agent generates IQ OQ or UAT test scripts from URS requirements",
+      "from": "csv:URSRequirement",
+      "to": "csv:TestScript",
+      "precondition": [
+        "URSRequirement must be reviewed",
+        "GxP classification must be assigned",
+        "GAMP5 category must be known"
+      ],
+      "postcondition": [
+        "TestScript created with full procedure",
+        "Regulatory citations included",
+        "Risk level assigned",
+        "ALCOA+ principles referenced"
+      ]
+    },
+    {
+      "id": "csv:AssessRisk",
+      "type": "Operation",
+      "name": "AssessRisk",
+      "description": "AI agent performs risk assessment on system functions identified in URS",
+      "from": "csv:URSRequirement",
+      "to": "csv:RiskItem",
+      "precondition": [
+        "URSRequirement must exist",
+        "GxP classification must be assigned"
+      ],
+      "postcondition": [
+        "RiskItem created with score",
+        "Mitigation recommended",
+        "Testing requirements identified"
+      ]
+    },
+    {
+      "id": "csv:IdentifyComplianceGap",
+      "type": "Operation",
+      "name": "IdentifyComplianceGap",
+      "description": "AI agent identifies compliance gaps between URS requirements and applicable regulations",
+      "from": "csv:URSRequirement",
+      "to": "csv:ComplianceGap",
+      "precondition": [
+        "URSRequirement must be parsed",
+        "Applicable regulations determined from ValidatorProfile"
+      ],
+      "postcondition": [
+        "ComplianceGap created with severity",
+        "Regulatory basis cited",
+        "Recommendation provided"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+.vp-card { background: #fff; border: 1px solid #E0E0E0; border-radius: 4px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.vp-card h2 { font-size: 20px; font-weight: 700; color: #161616; margin-bottom: 4px; }
+.vp-card .vp-subtitle { font-size: 13px; color: #525252; margin-bottom: 24px; }
+
+.vp-section { margin-bottom: 24px; }
+.vp-section-title { font-size: 13px; font-weight: 600; color: #525252; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid #E0E0E0; }
+
+.vp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 600px) { .vp-row { grid-template-columns: 1fr; } }
+
+.vp-field { display: flex; flex-direction: column; gap: 4px; }
+.vp-field label { font-size: 13px; font-weight: 500; color: #161616; }
+.vp-field input, .vp-field select {
+  padding: 8px 12px;
+  border: 1px solid #E0E0E0;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #161616;
+  background: #fff;
+  transition: border-color 0.15s;
+  outline: none;
+}
+.vp-field input:focus, .vp-field select:focus { border-color: #0043CE; box-shadow: 0 0 0 2px #EBF1FF; }
+
+.vp-markets { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+.vp-check { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; padding: 6px 10px; border-radius: 4px; transition: background 0.12s; }
+.vp-check:hover { background: #F4F4F4; }
+.vp-check input[type="checkbox"] { width: 16px; height: 16px; accent-color: #0043CE; cursor: pointer; }
+
+.vp-radios { display: flex; flex-wrap: wrap; gap: 8px; }
+.vp-radio { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; padding: 8px 14px; border: 1px solid #E0E0E0; border-radius: 4px; transition: border-color 0.15s, background 0.15s; }
+.vp-radio:hover { border-color: #0043CE; background: #F4F4F4; }
+.vp-radio input[type="radio"] { accent-color: #0043CE; }
+.vp-radio--selected { border-color: #0043CE; background: #EBF1FF; }
+
+.vp-regs-label { font-size: 13px; color: #525252; margin-bottom: 10px; }
+.vp-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.vp-badge { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; background: #24A148; color: #fff; }
+
+.vp-confirm-btn {
+  margin-top: 8px;
+  padding: 10px 28px;
+  background: #0043CE;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.vp-confirm-btn:hover { background: #0035A3; }
+.vp-confirm-btn:disabled { background: #C6C6C6; cursor: not-allowed; }
+.vp-confirmed { display: flex; align-items: center; gap: 8px; margin-top: 8px; color: #24A148; font-size: 14px; font-weight: 600; }

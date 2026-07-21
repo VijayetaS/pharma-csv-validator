@@ -1,0 +1,189 @@
+.cr-card { background: #fff; border: 1px solid #E0E0E0; border-radius: 4px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.cr-header { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.cr-title { font-size: 20px; font-weight: 700; color: #161616; }
+.cr-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.cr-badge { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; background: #24A148; color: #fff; }
+
+.cr-export-btn {
+  padding: 8px 18px;
+  background: #fff;
+  color: #0043CE;
+  border: 1px solid #0043CE;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.cr-export-btn:hover { background: #EBF1FF; }
+
+.cr-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+@media (max-width: 520px) { .cr-summary { grid-template-columns: 1fr; } }
+
+.cr-count-card { padding: 14px 16px; border-radius: 4px; border: 1px solid; text-align: center; }
+.cr-count-card--critical { background: #FFF0F0; border-color: #DA1E28; }
+.cr-count-card--major    { background: #FFF5ED; border-color: #FF832B; }
+.cr-count-card--minor    { background: #FFFDE6; border-color: #F1C21B; }
+.cr-count-num  { font-size: 28px; font-weight: 700; }
+.cr-count-card--critical .cr-count-num { color: #DA1E28; }
+.cr-count-card--major    .cr-count-num { color: #FF832B; }
+.cr-count-card--minor    .cr-count-num { color: #B28500; }
+.cr-count-label { font-size: 12px; font-weight: 600; color: #525252; margin-top: 2px; }
+
+.cr-filters { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.cr-filter-btn {
+  padding: 6px 14px;
+  border-radius: 4px;
+  border: 1px solid #E0E0E0;
+  background: #fff;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+.cr-filter-btn:hover { background: #F4F4F4; }
+.cr-filter-btn--active { background: #EBF1FF; border-color: #0043CE; color: #0043CE; font-weight: 600; }
+
+.cr-findings { display: flex; flex-direction: column; gap: 10px; }
+.cr-finding {
+  border: 1px solid #E0E0E0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.cr-finding-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+  background: #FAFAFA;
+  transition: background 0.12s;
+}
+.cr-finding-header:hover { background: #F4F4F4; }
+
+.cr-sev { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.cr-sev--Critical { background: #DA1E28; color: #fff; }
+.cr-sev--Major    { background: #FF832B; color: #fff; }
+.cr-sev--Minor    { background: #F1C21B; color: #161616; }
+
+.cr-finding-title { flex: 1; font-size: 14px; font-weight: 500; color: #161616; }
+.cr-toggle { font-size: 12px; color: #525252; }
+
+.cr-finding-body { padding: 14px 16px; border-top: 1px solid #E0E0E0; font-size: 14px; line-height: 1.6; }
+.cr-detail-row { margin-bottom: 8px; }
+.cr-detail-label { font-size: 12px; font-weight: 600; color: #525252; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 2px; }
+.cr-citation { display: inline-block; padding: 2px 8px; background: #EBF1FF; color: #0043CE; border-radius: 4px; font-size: 12px; font-weight: 600; }
+.cr-alcoa    { display: inline-block; padding: 2px 8px; background: #F0FAF0; color: #24A148; border-radius: 4px; font-size: 12px; font-weight: 600; }
+
+.cr-empty { text-align: center; padding: 40px; color: #525252; font-size: 14px; }
+
+/* ---- Download section ---- */
+.cr-download-section {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #E0E0E0;
+}
+.cr-download-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #525252;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+}
+.cr-download-btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cr-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 20px;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity 0.15s, filter 0.15s;
+  white-space: nowrap;
+  color: #fff;
+}
+.cr-dl-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.cr-dl-btn:not(:disabled):hover { filter: brightness(0.9); }
+.cr-dl-btn--word  { background: #0043CE; }
+.cr-dl-btn--pdf   { background: #DA1E28; }
+.cr-dl-btn--excel { background: #198038; }
+.cr-dl-icon { font-size: 15px; line-height: 1; }
+.cr-download-hint {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #8D8D8D;
+  line-height: 1.5;
+}
+
+/* ---- Finding ID badge ---- */
+.cr-finding-id {
+  font-size: 11px;
+  font-weight: 700;
+  font-family: monospace;
+  color: #0043CE;
+  background: #EBF1FF;
+  padding: 2px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* ---- Priority Recommendations ---- */
+.cr-recs-section {
+  margin-top: 24px;
+  padding: 16px 18px;
+  background: #F0FAF0;
+  border: 1px solid #A7F0BA;
+  border-radius: 4px;
+}
+.cr-recs-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #198038;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+.cr-recs-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #161616;
+}
+.cr-recs-list li + li { margin-top: 4px; }
+
+/* ---- Markdown fallback body ---- */
+.cr-markdown-body {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #161616;
+}
+.cr-markdown-body h1,
+.cr-markdown-body h2 { font-size: 16px; font-weight: 700; margin: 16px 0 8px; color: #161616; }
+.cr-markdown-body h3 { font-size: 14px; font-weight: 700; margin: 12px 0 6px; }
+.cr-markdown-body p  { margin: 0 0 10px; }
+.cr-markdown-body ul,
+.cr-markdown-body ol { padding-left: 20px; margin: 0 0 10px; }
+.cr-markdown-body li { margin-bottom: 4px; }
+.cr-markdown-body strong { font-weight: 700; }
+.cr-markdown-body code {
+  background: #F4F4F4;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-family: monospace;
+  font-size: 12px;
+}
+.cr-markdown-body table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 12px; }
+.cr-markdown-body th { background: #F4F4F4; padding: 7px 10px; text-align: left; font-weight: 600; border-bottom: 1px solid #E0E0E0; }
+.cr-markdown-body td { padding: 7px 10px; border-bottom: 1px solid #F4F4F4; }

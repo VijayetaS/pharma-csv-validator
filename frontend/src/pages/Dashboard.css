@@ -1,0 +1,47 @@
+.dash { background: #F4F4F4; }
+
+/* Hero */
+.dash-hero {
+  background: #0043CE;
+  color: #fff;
+  padding: 56px 24px;
+  text-align: center;
+}
+.dash-hero h1 { font-size: 32px; font-weight: 700; margin-bottom: 12px; }
+.dash-hero p  { font-size: 16px; opacity: 0.88; max-width: 520px; margin: 0 auto; }
+@media (max-width: 600px) { .dash-hero h1 { font-size: 24px; } }
+
+/* Stats */
+.dash-stats { max-width: 960px; margin: 0 auto; padding: 40px 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media (max-width: 680px) { .dash-stats { grid-template-columns: 1fr; } }
+.stat-card { background: #fff; border: 1px solid #E0E0E0; border-radius: 4px; padding: 24px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.stat-value { font-size: 28px; font-weight: 700; color: #0043CE; margin-bottom: 8px; }
+.stat-label { font-size: 13px; color: #525252; }
+
+/* Steps */
+.dash-steps-wrap { background: #fff; border-top: 1px solid #E0E0E0; border-bottom: 1px solid #E0E0E0; padding: 40px 24px; }
+.dash-steps { max-width: 960px; margin: 0 auto; }
+.dash-steps-title { font-size: 22px; font-weight: 700; color: #161616; text-align: center; margin-bottom: 8px; }
+.dash-steps-sub   { font-size: 14px; color: #525252; text-align: center; margin-bottom: 28px; }
+.dash-step-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media (max-width: 680px) { .dash-step-grid { grid-template-columns: 1fr; } }
+.step-card { border: 1px solid #E0E0E0; border-radius: 4px; padding: 24px; background: #FAFAFA; }
+.step-num  { width: 36px; height: 36px; border-radius: 50%; background: #0043CE; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; margin-bottom: 12px; }
+.step-title { font-size: 16px; font-weight: 600; color: #161616; margin-bottom: 6px; }
+.step-desc  { font-size: 13px; color: #525252; line-height: 1.6; }
+
+/* CTA */
+.dash-cta { text-align: center; padding: 48px 24px; }
+.dash-cta-title { font-size: 20px; font-weight: 600; color: #161616; margin-bottom: 20px; }
+.dash-start-btn {
+  display: inline-block;
+  padding: 14px 40px;
+  background: #0043CE;
+  color: #fff;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.dash-start-btn:hover { background: #0035A3; }

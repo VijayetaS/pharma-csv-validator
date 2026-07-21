@@ -1,0 +1,125 @@
+.tsv-card { background: #fff; border: 1px solid #E0E0E0; border-radius: 4px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.tsv-card h2 { font-size: 20px; font-weight: 700; color: #161616; margin-bottom: 16px; }
+
+.tsv-tabs { display: flex; gap: 4px; border-bottom: 2px solid #E0E0E0; margin-bottom: 20px; }
+.tsv-tab {
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  border: none;
+  background: none;
+  color: #525252;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: color 0.12s, border-color 0.12s;
+}
+.tsv-tab:hover { color: #0043CE; }
+.tsv-tab--active { color: #0043CE; border-bottom-color: #0043CE; font-weight: 700; }
+
+.tsv-gen-row { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+.tsv-gen-btn {
+  padding: 9px 20px;
+  background: #0043CE;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.tsv-gen-btn:hover { background: #0035A3; }
+.tsv-gen-btn:disabled { background: #C6C6C6; cursor: not-allowed; }
+
+.tsv-scripts { display: flex; flex-direction: column; gap: 12px; }
+.tsv-script { border: 1px solid #E0E0E0; border-radius: 4px; overflow: hidden; }
+
+.tsv-script-header { padding: 14px 16px; background: #FAFAFA; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.tsv-script-id    { font-size: 13px; font-weight: 700; color: #0043CE; font-family: monospace; }
+.tsv-script-title { flex: 1; font-size: 15px; font-weight: 600; color: #161616; }
+.tsv-script-body  { padding: 16px; border-top: 1px solid #E0E0E0; }
+
+.tsv-badge { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.tsv-badge--reg  { background: #EBF1FF; color: #0043CE; }
+.tsv-badge--critical { background: #DA1E28; color: #fff; }
+.tsv-badge--high     { background: #FF832B; color: #fff; }
+.tsv-badge--medium   { background: #F1C21B; color: #161616; }
+.tsv-badge--low      { background: #24A148; color: #fff; }
+
+.tsv-objective { font-size: 14px; color: #161616; margin-bottom: 14px; line-height: 1.6; }
+
+.tsv-proc-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 14px; }
+.tsv-proc-table th { background: #F4F4F4; padding: 8px 10px; text-align: left; font-weight: 600; color: #525252; border-bottom: 1px solid #E0E0E0; }
+.tsv-proc-table td { padding: 8px 10px; border-bottom: 1px solid #F4F4F4; vertical-align: top; }
+.tsv-proc-table tr:last-child td { border-bottom: none; }
+
+.tsv-evidence { font-size: 13px; color: #525252; margin-bottom: 12px; }
+.tsv-evidence span { font-weight: 600; color: #161616; }
+
+.tsv-action-row { display: flex; gap: 8px; }
+.tsv-action-btn {
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.tsv-copy-btn { background: #fff; color: #0043CE; border: 1px solid #0043CE; }
+.tsv-copy-btn:hover { background: #EBF1FF; }
+.tsv-export-btn { background: #fff; color: #525252; border: 1px solid #E0E0E0; }
+.tsv-export-btn:hover { background: #F4F4F4; }
+
+.tsv-empty { text-align: center; padding: 32px; color: #525252; font-size: 14px; }
+.tsv-detail-label { font-size: 12px; font-weight: 600; color: #525252; text-transform: uppercase; margin-bottom: 6px; }
+
+/* ---- Download section ---- */
+.tsv-download-section {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #E0E0E0;
+}
+.tsv-download-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #525252;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+}
+.tsv-download-btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tsv-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 20px;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity 0.15s, filter 0.15s;
+  white-space: nowrap;
+  color: #fff;
+}
+.tsv-dl-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.tsv-dl-btn:not(:disabled):hover { filter: brightness(0.9); }
+.tsv-dl-btn--word  { background: #0043CE; }
+.tsv-dl-btn--pdf   { background: #DA1E28; }
+.tsv-dl-btn--excel { background: #198038; }
+.tsv-dl-icon { font-size: 15px; line-height: 1; }
+.tsv-download-hint {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #8D8D8D;
+  line-height: 1.5;
+}
