@@ -1,6 +1,10 @@
-# Environment variables
+﻿# Environment variables
 .env
 .env.local
+
+# Bob IDE config (contains secrets)
+.bob/mcp.json
+.bob/
 
 # Python
 __pycache__/
